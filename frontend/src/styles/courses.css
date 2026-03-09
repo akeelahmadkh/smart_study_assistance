@@ -1,0 +1,1352 @@
+/* src/styles/courses.css */
+
+/* Course Manager Container */
+.course-manager {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.courses-header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.create-course-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.create-course-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Courses Grid */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Course Card */
+.course-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dark .course-card {
+    background: #2d3748;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+}
+
+.course-card-header {
+    height: 120px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.course-icon {
+    font-size: 3rem;
+    background: rgba(255, 255, 255, 0.2);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.course-delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.course-delete-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.course-card-body {
+    padding: 1.5rem;
+}
+
+.course-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.dark .course-title {
+    color: white;
+}
+
+.course-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.dark .course-description {
+    color: #a0aec0;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Empty State */
+.empty-courses {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--card-bg, white);
+    border-radius: 20px;
+    border: 2px dashed var(--border-color, #e2e8f0);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.empty-courses h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary, #333);
+}
+
+.empty-courses p {
+    color: var(--text-secondary, #666);
+    margin-bottom: 1.5rem;
+}
+
+.create-first-btn {
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.create-first-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+.dark .modal-content {
+    background: #2d3748;
+    color: white;
+}
+
+.modal-content h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.dark .modal-content h2 {
+    color: white;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.dark .modal-content input,
+.dark .modal-content textarea {
+    background: #4a5568;
+    border-color: #4a5568;
+    color: white;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.cancel-btn {
+    padding: 0.75rem 1.5rem;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cancel-btn:hover {
+    background: #cbd5e0;
+}
+
+.save-btn {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Notebook Styles */
+.course-notebook {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.notebook-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary, #f7fafc);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--hover-bg, #edf2f7);
+}
+
+.course-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.course-icon-large {
+    font-size: 3rem;
+}
+
+.create-note-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.create-note-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Notes Grid */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Note Card */
+.note-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(102, 126, 234, 0.2);
+}
+
+.note-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.dark .note-card h3 {
+    color: white;
+}
+
+.note-preview {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.note-date {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .courses-grid,
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .notebook-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+/* Add to src/styles/courses.css */
+
+/* Course Stats */
+.courses-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--card-bg, white);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dark .courses-stats {
+    background: #2d3748;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #667eea;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #718096);
+}
+
+/* Notebook Controls */
+.notebook-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    position: relative;
+    min-width: 250px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: var(--bg-primary, white);
+    color: var(--text-primary, #333);
+}
+
+.dark .search-input {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.sort-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sort-controls label {
+    color: var(--text-secondary, #718096);
+    font-size: 0.9rem;
+}
+
+.sort-select {
+    padding: 0.5rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: var(--bg-primary, white);
+    color: var(--text-primary, #333);
+    cursor: pointer;
+}
+
+.dark .sort-select {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+}
+
+/* Notes Stats */
+.notes-stats {
+    margin-bottom: 1rem;
+    color: var(--text-secondary, #718096);
+    font-size: 0.9rem;
+}
+
+.notes-count {
+    font-weight: 600;
+    color: var(--text-primary, #333);
+}
+
+.dark .notes-count {
+    color: white;
+}
+
+.search-stats {
+    margin-left: 0.5rem;
+    font-style: italic;
+}
+
+/* Note Card Actions */
+.note-card {
+    position: relative;
+    transition: all 0.3s;
+}
+
+.note-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.note-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    flex: 1;
+    word-break: break-word;
+}
+
+.dark .note-card-title {
+    color: white;
+}
+
+.note-card-actions {
+    display: flex;
+    gap: 0.25rem;
+    animation: fadeIn 0.2s ease;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    opacity: 0.7;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.edit-btn:hover {
+    color: #667eea;
+}
+
+.delete-btn:hover {
+    color: #ef4444;
+}
+
+.note-card-preview {
+    flex: 1;
+    margin-bottom: 1rem;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-height: 100px;
+    overflow: hidden;
+}
+
+.dark .note-card-preview {
+    color: #a0aec0;
+}
+
+.note-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.note-date {
+    color: #888;
+}
+
+.note-tags {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.note-tag {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+}
+
+.note-tag-more {
+    color: #888;
+    font-size: 0.7rem;
+}
+
+/* Icon Selector */
+.icon-selector {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.icon-option {
+    aspect-ratio: 1;
+    border: 2px solid #e2e8f0;
+    background: none;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-option:hover {
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+.icon-option.selected {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+}
+
+/* Color Selector */
+.color-selector {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.color-option {
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.05);
+}
+
+.color-option.selected {
+    border-color: #333;
+    box-shadow: 0 0 0 2px white;
+}
+
+.dark .color-option.selected {
+    border-color: white;
+}
+
+/* Clear Search Button */
+.clear-search-btn {
+    padding: 0.5rem 1.5rem;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    color: #333;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1rem;
+}
+
+.clear-search-btn:hover {
+    background: #cbd5e0;
+}
+
+.dark .clear-search-btn {
+    background: #4a5568;
+    color: white;
+}
+
+.dark .clear-search-btn:hover {
+    background: #2d3748;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .notebook-controls {
+        flex-direction: column;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .sort-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .icon-selector {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .color-selector {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .courses-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .icon-selector {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+/* Add to src/styles/courses.css */
+
+/* Note Editor Modal */
+.note-editor-modal {
+    background: white;
+    border-radius: 24px;
+    width: 95%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.dark .note-editor-modal {
+    background: #1a202c;
+    color: white;
+}
+
+/* Editor Header */
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    background: inherit;
+    z-index: 10;
+}
+
+.dark .editor-header {
+    border-bottom-color: #4a5568;
+}
+
+.editor-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    margin: 0;
+    color: #333;
+}
+
+.dark .editor-header h2 {
+    color: white;
+}
+
+.course-badge {
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    background: #667eea;
+}
+
+/* Editor Title Section */
+.editor-title-section {
+    padding: 1.5rem 2rem 0;
+}
+
+.editor-title-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    background: white;
+    color: #333;
+}
+
+.dark .editor-title-input {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+}
+
+.editor-title-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Color Picker Section */
+.color-picker-section {
+    padding: 1.5rem 2rem 0;
+}
+
+.color-picker-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.dark .color-picker-section label {
+    color: #a0aec0;
+}
+
+.color-options-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.5rem;
+}
+
+.color-option-btn {
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+.color-option-btn:hover {
+    transform: scale(1.1);
+    border-color: #667eea;
+}
+
+.color-option-btn.selected {
+    border-color: #333;
+    box-shadow: 0 0 0 2px white;
+}
+
+.dark .color-option-btn.selected {
+    border-color: white;
+}
+
+/* Tags Section */
+.tags-section {
+    padding: 1.5rem 2rem 0;
+}
+
+.tags-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.dark .tags-section label {
+    color: #a0aec0;
+}
+
+.tags-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    background: white;
+    color: #333;
+}
+
+.dark .tags-input {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+}
+
+.tags-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Editor Container */
+.editor-container {
+    padding: 1.5rem 2rem;
+    min-height: 300px;
+}
+
+/* Quill Editor Customization */
+.ql-container {
+    min-height: 250px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    border-radius: 0 0 12px 12px !important;
+}
+
+.ql-toolbar {
+    border-radius: 12px 12px 0 0 !important;
+    background: #f8fafc;
+    border-color: #e2e8f0 !important;
+}
+
+.dark .ql-toolbar {
+    background: #2d3748;
+    border-color: #4a5568 !important;
+}
+
+.dark .ql-picker {
+    color: white;
+}
+
+.dark .ql-stroke {
+    stroke: white;
+}
+
+.dark .ql-fill {
+    fill: white;
+}
+
+.ql-editor {
+    min-height: 250px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.dark .ql-editor {
+    color: #e2e8f0;
+}
+
+.dark .ql-editor.ql-blank::before {
+    color: #718096;
+}
+
+/* Editor Stats */
+.editor-stats {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+/* Shortcuts Hint */
+.shortcuts-hint {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    padding: 0.5rem 2rem;
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.shortcuts-hint kbd {
+    background: #edf2f7;
+    border-radius: 4px;
+    padding: 0.1rem 0.3rem;
+    font-family: monospace;
+    font-size: 0.75rem;
+    border: 1px solid #cbd5e0;
+}
+
+.dark .shortcuts-hint kbd {
+    background: #4a5568;
+    border-color: #2d3748;
+    color: #e2e8f0;
+}
+
+/* Editor Actions */
+.editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid #e2e8f0;
+    position: sticky;
+    bottom: 0;
+    background: inherit;
+}
+
+.dark .editor-actions {
+    border-top-color: #4a5568;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    padding: 0.75rem 1.5rem;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cancel-btn:hover:not(:disabled) {
+    background: #cbd5e0;
+    transform: translateY(-2px);
+}
+
+.dark .cancel-btn {
+    background: #4a5568;
+    color: #e2e8f0;
+}
+
+.dark .cancel-btn:hover:not(:disabled) {
+    background: #2d3748;
+}
+
+/* Save Button */
+.save-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.save-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.shortcut-hint {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Small Spinner */
+.spinner-small {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.5rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .note-editor-modal {
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+    
+    .editor-header {
+        padding: 1rem 1.5rem;
+    }
+    
+    .editor-header h2 {
+        font-size: 1.2rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .editor-title-section,
+    .color-picker-section,
+    .tags-section,
+    .editor-container,
+    .editor-stats,
+    .shortcuts-hint,
+    .editor-actions {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+    
+    .color-options-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .editor-stats {
+        flex-direction: column;
+        gap: 0.25rem;
+        align-items: flex-end;
+    }
+    
+    .shortcuts-hint {
+        flex-direction: column;
+        gap: 0.25rem;
+        align-items: flex-end;
+    }
+    
+    .editor-actions {
+        flex-direction: column-reverse;
+    }
+    
+    .save-btn, .cancel-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .editor-actions,
+    .shortcuts-hint,
+    .color-picker-section,
+    .tags-section,
+    .modal-close {
+        display: none !important;
+    }
+    
+    .note-editor-modal {
+        box-shadow: none;
+    }
+}
+/* src/styles/courses.css - Add/Update these styles */
+
+/* Modal Overlay - This must be on top */
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 999999 !important; /* Very high z-index */
+    backdrop-filter: blur(5px) !important;
+}
+
+/* Note Editor Modal */
+.note-editor-modal {
+    background: white;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1000000 !important; /* Even higher */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: modalSlideIn 0.3s ease;
+}
+
+.dark .note-editor-modal {
+    background: #1a202c;
+    color: white;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Make sure no other elements have higher z-index */
+.header, .main-content, .chat-container, .dashboard-container {
+    z-index: 1;
+    position: relative;
+}
+/* Add to your courses.css */
+
+.color-picker-section {
+    margin-bottom: 20px;
+}
+
+.color-options-simple {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.color-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+}
+
+.color-dot:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.color-dot.selected {
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
+}
+
+.dark .color-dot.selected {
+    border-color: white;
+}
+/* Add to src/styles/courses.css */
+
+.color-picker-section {
+    margin-bottom: 20px;
+}
+
+.color-options-simple {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.color-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.color-dot:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.color-dot.selected {
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
+}
+
+.dark .color-dot.selected {
+    border-color: white;
+}
+
+.editor-stats {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 10px 0;
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+.shortcuts-hint {
+    display: flex;
+    justify-content: flex-end;
+    padding: 5px 0;
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.shortcuts-hint kbd {
+    background: #edf2f7;
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-family: monospace;
+}
